@@ -1,0 +1,24 @@
+# Application config
+port: 5000
+host: "0.0.0.0"
+debug: false
+log_level: "INFO"
+cors_origins: ["*"]
+
+# Model config
+classifier_model: "nlpaueb/legal-bert-base-uncased"
+classifier_checkpoint: null  # Set to path of fine-tuned checkpoint
+num_labels: 50
+max_seq_length: 512
+
+# Embedding config
+embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+
+# Vector store
+collection_name: "legal_docs"
+chroma_dir: "./chroma_db"
+
+# RAG config
+rerank_enabled: true
+rerank_top_k: 20
+retrieval_top_k: 5

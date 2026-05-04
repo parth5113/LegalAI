@@ -1,0 +1,39 @@
+# Training configuration
+model:
+  name: "nlpaueb/legal-bert-base-uncased"
+  num_labels: 50
+  max_seq_length: 512
+  dropout: 0.1
+
+training:
+  epochs: 15
+  batch_size: 16
+  learning_rate: 2.0e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 2
+  max_grad_norm: 1.0
+  fp16: true
+
+  # Class imbalance handling
+  class_weights: "balanced"
+  focal_loss_gamma: 2.0
+  label_smoothing: 0.1
+
+data:
+  train_path: "data/train.csv"
+  val_path: "data/val.csv"
+  test_path: "data/test.csv"
+  text_column: "fir_text"
+  label_column: "ipc_sections"
+  label_separator: ","
+
+evaluation:
+  metrics: ["macro_f1", "micro_f1", "per_class_f1", "hamming_loss"]
+  threshold_search: true
+  threshold_range: [0.2, 0.5, 0.05]
+
+output:
+  checkpoint_dir: "models/checkpoints"
+  best_model_dir: "models/saved"
+  log_dir: "logs/training"
